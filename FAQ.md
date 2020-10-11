@@ -1,7 +1,7 @@
 # Frequently Ask Questions
 
   * [What classes do we need to use?](#what-classes-do-we-need-to-use)
-  * [What is the difference between a Tab, a Header, a Heading, etc.?](#what-is-the-difference-between-a-tab--a-header--a-heading--etc)
+  * [What is the difference between a Tab, a Header, a Heading, etc.?](#what-is-the-difference-between-a-tab-a-header-a-heading-etc)
   * [What markup does the script generate?](#what-markup-does-the-script-generate)
   * [How come the Headers appear broken in my widget?](#how-come-the-headers-appear-broken-in-my-widget)
   * [How come the Tabs appear broken in my widget?](#how-come-the-tabs-appear-broken-in-my-widget)
@@ -18,8 +18,8 @@
   * [How can I minimize a FOUC (Flash Of Unstyled Content)?](#how-can-i-minimize-a-fouc-flash-of-unstyled-content)
   * [How can I change the styling of the Tabs, Headers, etc.?](#how-can-i-change-the-styling-of-the-tabs-headers-etc)
   * [Can the widget interfere with my page's stacking contexts?](#can-the-widget-interfere-with-my-page-s-stacking-contexts)
-  * [How can I "mount" a specific widget on my page?](#how-can-i--mount--a-specific-widget-on-my-page)
-  * [It's working! What should I do next?](#it-s-working--what-should-i-do-next)
+  * [How can I "mount" a specific widget on my page?](#how-can-i-mount-a-specific-widget-on-my-page)
+  * [It's working! What should I do next?](#it-s-working-what-should-i-do-next)
 
 ## What classes do we need to use?
 
