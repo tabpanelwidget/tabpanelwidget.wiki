@@ -11,15 +11,15 @@
   * [Can we style widgets differently on the same page?](#can-we-style-widgets-differently-on-the-same-page)
   * [How can I remove the focus ring from the panels?](#how-can-i-remove-the-focus-ring-from-the-panels)
   * [How to prevent reflow below the TabPanel?](#how-to-prevent-reflow-below-the-tabpanel)
-  * [Why can't I customize the widget?](#why-can-t-i-customize-the-widget)
-  * [How come I cannot style the `dt`/`dd` in the widget?](#how-come-i-cannot-style-the-dt-dd-in-the-widget)
+  * [Why can't I customize the widget?](#why-cant-i-customize-the-widget)
+  * [How come I cannot style the `dt`/`dd` in the widget?](#how-come-i-cannot-style-the-dtdd-in-the-widget)
   * [How come the Widget does not show on the page?](#how-come-the-widget-does-not-show-on-the-page)
   * [How can I style the widget when it is "inactive"?](#how-can-i-style-the-widget-when-it-is-inactive)
   * [How can I minimize a FOUC (Flash Of Unstyled Content)?](#how-can-i-minimize-a-fouc-flash-of-unstyled-content)
   * [How can I change the styling of the Tabs, Headers, etc.?](#how-can-i-change-the-styling-of-the-tabs-headers-etc)
-  * [Can the widget interfere with my page's stacking contexts?](#can-the-widget-interfere-with-my-page-s-stacking-contexts)
+  * [Can the widget interfere with my page's stacking contexts?](#can-the-widget-interfere-with-my-pages-stacking-contexts)
   * [How can I "mount" a specific widget on my page?](#how-can-i-mount-a-specific-widget-on-my-page)
-  * [It's working! What should I do next?](#it-s-working-what-should-i-do-next)
+  * [It's working! What should I do next?](#its-working-what-should-i-do-next)
 
 ## What classes do we need to use?
 
