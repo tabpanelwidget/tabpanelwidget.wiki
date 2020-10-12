@@ -69,7 +69,7 @@ The following is meant to help users better understand the documentation, submit
 
    * TABPANEL: this refers to the tabpanel widget
    * ACCORDION: this refers to the accordion widget
-   * TAB(S): this refers to the TabPanel's "headings", it is a heading (a `div` in the case of a Widget based on a `dl`) that contains a span (`tpw-tab`) which is generated via JavaScript
+   * TAB(S): this refers to the TabPanel's "headings", it is a `Hx` (a `div` in the case of a Widget based on a `dl`) that contains a span (`tpw-tab`) which is generated via JavaScript
    * HEADER(S): this refers to the Accordion's "headings", it is a `Hx` (a `div` in the case of Widget based on a `dl`) that contains a span (`tpw-header`) which is generated via JavaScript
    * SHIM: this refers to the first wrapper (`tpw-shim`), the one that wraps all the content between headings, it is generated via JavaScript
    * PANELS: this refers to the 2nd wrapper (`tpw-panel`) associated with the Tabs/Headers (same term for both TabPanel & Accordion), it is generated via JavaScript
