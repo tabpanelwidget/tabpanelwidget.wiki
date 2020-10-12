@@ -46,7 +46,9 @@ Main classes and modifiers:
 * **`tpw-widget`** (REQUIRED):
   * this will style the widget as a TabPanel as long as there is enough room for the tabs to be displayed side-by-side
   * this will style the widget as an Accordion if there is *not* enough room for the tabs to be displayed side-by-side
+
 * Optional classes:
+
   * For TabPanel:
     * `tpw-tabpanel`: this will *force* the Widget to display as a TabPanel *no matter what*
     * `tpw-fancy`: this will style all the tabs (unlike the default styling that only styles the active heading as a tab)
@@ -54,6 +56,7 @@ Main classes and modifiers:
     * `tpw-bar`: this will not style the "tabs" as tabs. Instead, it will display a border below the text/headings
     * `tpw-centered`: this will center the tabs above the panel
     * `tpw-rounded`: this will add a border-radius to the tabs and panel
+
   * For Accordion:
     * `tpw-accordion`: this will force the widget to display as an Accordion (regardless of its width)
     * `tpw-disconnected`: this will create space between the headers and style them with rounded corners
@@ -61,6 +64,7 @@ Main classes and modifiers:
     * `tpw-chevrons-east-south`: this will overwrite the default orientation of the chevrons (South/North) to make them point East/South (West/South in RTL scripts)
     * `tpw-plus-minus`: this will replace the "chevron" icons with "+" and "-" signs
     * `tpw-animate`: this will "animate" the "chevron" icons between their state
+
   * For the headings
     * `tpw-selected`: this class, once applied to a heading (or a `dt`), will open the panel associated with that heading
       - in case `tpw-selected` is not present on any heading then no panel is open in Accordions and the 1st panel is open in TabPanels
@@ -74,6 +78,7 @@ Main classes and modifiers:
 **All rules are scoped to the Widget, its Tabs, its Headers, and its Panels via classes generated via JavaScript. So *no JavaScript -> no styling* from our end**.
 
   * The main classes to use to target various "states" are:
+
     * `tpw-js`: to use as a contextual selector to style Widgets, their Tabs, Headers, and Panels
     * `tpw-tabpanel`: to use as a contextual selector to only style the TabPanel Widget, its Tabs, and its Panels
     * `tpw-accordion`: to use as a contextual selector to only style the Accordion Widget, its Headers, and its Panels
@@ -102,15 +107,17 @@ The following is meant to help users better understand the documentation, submit
 This is the CONSTRUCT:
 
 * In "DYNAMIC Widgets":
-  1. a div is plugged as the 1st-child of the widget, it contains "clones" of the tabs and it is used by the ResizeObserver API
-  2. an empty `div` is plugged (only in TabPanels) as the 2nd-child of the widget (`<div role="tablist" aria-owns...>...</div>`)
-  3. a span is plugged inside each heading (so keep in mind that we are styling those spans, *not* the headings)
-  4. `dl` (Definition Lists) lose all their semantic as DL, DT, and DTS are **replaced** with `div`, `span`s are inserted inside what would be `dt`s
-  5. content in between "Tabs/Headers" is wrapped inside 2 `div`s (those are *necessary* for the styling to work)
-  6. a SKIP-LINK (`tpw-skip`) is appended to the widget (it is the last element in the widget)
+
+  * a div is plugged as the 1st-child of the widget, it contains "clones" of the tabs and it is used by the ResizeObserver API
+  * an empty `div` is plugged (only in TabPanels) as the 2nd-child of the widget (`<div role="tablist" aria-owns...>...</div>`)
+  * a span is plugged inside each heading (so keep in mind that we are styling those spans, *not* the headings)
+  * `dl` (Definition Lists) lose all their semantic as DL, DT, and DTS are **replaced** with `div`, `span`s are inserted inside what would be `dt`s
+  * content in between "Tabs/Headers" is wrapped inside 2 `div`s (those are *necessary* for the styling to work)
+  * a SKIP-LINK (`tpw-skip`) is appended to the widget (it is the last element in the widget)
 
 * In "STATIC Widgets":
-  1. same as above with the exception of #1
+
+  * same as above with the exception of the first bullet point
 
 ## How come the Headers appear broken in my widget?
 
