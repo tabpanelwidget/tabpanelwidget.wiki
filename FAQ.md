@@ -102,7 +102,6 @@ The following is meant to help users better understand the documentation, submit
 This is the CONSTRUCT:
 
 * In "DYNAMIC Widgets":
-
   1. a div is plugged as the 1st-child of the widget, it contains "clones" of the tabs and it is used by the ResizeObserver API
   2. an empty `div` is plugged (only in TabPanels) as the 2nd-child of the widget (`<div role="tablist" aria-owns...>...</div>`)
   3. a span is plugged inside each heading (so keep in mind that we are styling those spans, *not* the headings)
@@ -111,7 +110,6 @@ This is the CONSTRUCT:
   6. a SKIP-LINK (`tpw-skip`) is appended to the widget (it is the last element in the widget)
 
 * In "STATIC Widgets":
-
   1. same as above with the exception of #1
 
 ## How come the Headers appear broken in my widget?
