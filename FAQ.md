@@ -1,5 +1,6 @@
 # Frequently Ask Questions
 
+  * [What browsers does TPW support?](#what-browsers-does-TPW-support)
   * [What classes do we need to use?](#what-classes-do-we-need-to-use)
   * [What is the difference between a Tab, a Header, a Heading, etc.?](#what-is-the-difference-between-a-tab-a-header-a-heading-etc)
   * [What markup does the script generate?](#what-markup-does-the-script-generate)
@@ -21,32 +22,49 @@
   * [How can I "mount" a specific widget on my page?](#how-can-i-mount-a-specific-widget-on-my-page)
   * [It's working! What should I do next?](#its-working-what-should-i-do-next)
 
+## What browsers does TPW support?
+
+This library relies on [ResizeObserver](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/ResizeObserver) and fallbacks on the [resize event](https://developer.mozilla.org/en-US/docs/Web/API/Window/resize_event). The latter is supported by all browsers while the former is supported by the following browsers:
+
+| Browser         | Version |
+| --------------: | :-------|
+| Chrome          | 64+     |
+| Edge            | 79+     |
+| Firefox         | 69+     |
+| Opera           | 69+     |
+| Opera Mobile    | 69+     |
+| Safari          | 69+     |
+| iOS Safari      | 69+     |
+| Android Browser | 69+     |
+
+You may want to use this [polyfill](https://www.jsdelivr.com/package/npm/resize-observer-polyfill) if the resizing of your Widget does not depend on the width of the viewport and if you need to support older browsers than the ones listed above.
+
 ## What classes do we need to use?
 
 Main classes and modifiers:
 
 * **`tpw-widget`** (REQUIRED):
-   * this will style the widget as a TabPanel as long as there is enough room for the tabs to be displayed side-by-side
-   * this will style the widget as an Accordion if there is *not* enough room for the tabs to be displayed side-by-side
+  * this will style the widget as a TabPanel as long as there is enough room for the tabs to be displayed side-by-side
+  * this will style the widget as an Accordion if there is *not* enough room for the tabs to be displayed side-by-side
 * Optional classes:
-   * For TabPanel:
-      * `tpw-tabpanel`: this will *force* the Widget to display as a TabPanel *no matter what*
-      * `tpw-fancy`: this will style all the tabs (unlike the default styling that only styles the active heading as a tab)
-      * `tpw-pills`: this will display the tabs as pills ("à la Bootstrap")
-      * `tpw-bar`: this will not style the "tabs" as tabs. Instead, it will display a border below the text/headings
-      * `tpw-centered`: this will center the tabs above the panel
-      * `tpw-rounded`: this will add a border-radius to the tabs and panel
-   * For Accordion:
-      * `tpw-accordion`: this will force the widget to display as an Accordion (regardless of its width)
-      * `tpw-disconnected`: this will create space between the headers and style them with rounded corners
-      * `tpw-icons-at-the-end: this will display the icons (chevrons, +/-, etc.) on the opposite side of the headers's text
-      * `tpw-chevrons-east-south`: this will overwrite the default orientation of the chevrons (South/North) to make them point East/South (West/South in RTL scripts)
-      * `tpw-plus-minus`: this will replace the "chevron" icons with "+" and "-" signs
-      * `tpw-animate`: this will "animate" the "chevron" icons between their state
-   * For the headings
-      * `tpw-selected`: this class, once applied to a heading (or a `dt`), will open the panel associated with that heading
-         - in case `tpw-selected` is not present on any heading then no panel is open in Accordions and the 1st panel is open in TabPanels
-         - TabPanels can only have one instance of `tpw-selected`, but Accordions do not have that restriction (more than one panel can be open at once)
+  * For TabPanel:
+    * `tpw-tabpanel`: this will *force* the Widget to display as a TabPanel *no matter what*
+    * `tpw-fancy`: this will style all the tabs (unlike the default styling that only styles the active heading as a tab)
+    * `tpw-pills`: this will display the tabs as pills ("à la Bootstrap")
+    * `tpw-bar`: this will not style the "tabs" as tabs. Instead, it will display a border below the text/headings
+    * `tpw-centered`: this will center the tabs above the panel
+    * `tpw-rounded`: this will add a border-radius to the tabs and panel
+  * For Accordion:
+    * `tpw-accordion`: this will force the widget to display as an Accordion (regardless of its width)
+    * `tpw-disconnected`: this will create space between the headers and style them with rounded corners
+    * `tpw-icons-at-the-end: this will display the icons (chevrons, +/-, etc.) on the opposite side of the headers's text
+    * `tpw-chevrons-east-south`: this will overwrite the default orientation of the chevrons (South/North) to make them point East/South (West/South in RTL scripts)
+    * `tpw-plus-minus`: this will replace the "chevron" icons with "+" and "-" signs
+    * `tpw-animate`: this will "animate" the "chevron" icons between their state
+  * For the headings
+    * `tpw-selected`: this class, once applied to a heading (or a `dt`), will open the panel associated with that heading
+      - in case `tpw-selected` is not present on any heading then no panel is open in Accordions and the 1st panel is open in TabPanels
+      - TabPanels can only have one instance of `tpw-selected`, but Accordions do not have that restriction (more than one panel can be open at once)
 
 **Note**: some of the above classes can be mixed, for example:
 ```html
@@ -55,10 +73,10 @@ Main classes and modifiers:
 
 **All rules are scoped to the Widget, its Tabs, its Headers, and its Panels via classes generated via JavaScript. So *no JavaScript -> no styling* from our end**.
 
-   * The main classes to use to target various "states" are:
-      * `tpw-js`: to use as a contextual selector to style Widgets, their Tabs, Headers, and Panels
-      * `tpw-tabpanel`: to use as a contextual selector to only style the TabPanel Widget, its Tabs, and its Panels
-      * `tpw-accordion`: to use as a contextual selector to only style the Accordion Widget, its Headers, and its Panels
+  * The main classes to use to target various "states" are:
+    * `tpw-js`: to use as a contextual selector to style Widgets, their Tabs, Headers, and Panels
+    * `tpw-tabpanel`: to use as a contextual selector to only style the TabPanel Widget, its Tabs, and its Panels
+    * `tpw-accordion`: to use as a contextual selector to only style the Accordion Widget, its Headers, and its Panels
 
 **IMPORTANT**:<br>
 Avoid using `tpw-widget` to style the widget and its elements since without script support other styles (styles related to tabs for example) would not apply.
@@ -67,32 +85,32 @@ Avoid using `tpw-widget` to style the widget and its elements since without scri
 
 The following is meant to help users better understand the documentation, submit issues, etc.:
 
-   * DYNAMIC Widget: this is a Widget that is not explicitly set to be an Accordion or a TabPanel (`tpw-widget` without `tpw-accordion` or `tpw-tabpanel`)
-   * STATIC Widget: this is a Widget that is explicitly set to be an Accordion (`tpw-widget tpw-accordion`) or a TabPanel (`tpw-widget tpw-tabpanel`)
+  * DYNAMIC Widget: this is a Widget that is not explicitly set to be an Accordion or a TabPanel (`tpw-widget` without `tpw-accordion` or `tpw-tabpanel`)
+  * STATIC Widget: this is a Widget that is explicitly set to be an Accordion (`tpw-widget tpw-accordion`) or a TabPanel (`tpw-widget tpw-tabpanel`)
 
-   * TABPANEL: this refers to the tabpanel widget
-   * ACCORDION: this refers to the accordion widget
-   * TAB(S): this refers to the TabPanel's "headings", it is a `Hx` (a `div` in the case of a Widget based on a `dl`) that contains a span (`tpw-tab`) which is generated via JavaScript
-   * HEADER(S): this refers to the Accordion's "headings", it is a `Hx` (a `div` in the case of Widget based on a `dl`) that contains a span (`tpw-header`) which is generated via JavaScript
-   * SHIM: this refers to the first wrapper (`tpw-shim`), the one that wraps all the content between headings, it is generated via JavaScript
-   * PANELS: this refers to the 2nd wrapper (`tpw-panel`) associated with the Tabs/Headers (same term for both TabPanel & Accordion), it is generated via JavaScript
-   * SHADOW div: this refers to the first child of DYNAMIC Widgets (`tpw-shadow`), it is generated via JavaScript and used by `ResizeObserver`
-   * SKIP-LINK: this refers to the link used as a keyboard shortcut. It shows when the user hits the [esc] key, it allows the user to exit the widget or reach its first Tab/Header
+  * TABPANEL: this refers to the tabpanel widget
+  * ACCORDION: this refers to the accordion widget
+  * TAB(S): this refers to the TabPanel's "headings", it is a `Hx` (a `div` in the case of a Widget based on a `dl`) that contains a span (`tpw-tab`) which is generated via JavaScript
+  * HEADER(S): this refers to the Accordion's "headings", it is a `Hx` (a `div` in the case of Widget based on a `dl`) that contains a span (`tpw-header`) which is generated via JavaScript
+  * SHIM: this refers to the first wrapper (`tpw-shim`), the one that wraps all the content between headings, it is generated via JavaScript
+  * PANELS: this refers to the 2nd wrapper (`tpw-panel`) associated with the Tabs/Headers (same term for both TabPanel & Accordion), it is generated via JavaScript
+  * SHADOW div: this refers to the first child of DYNAMIC Widgets (`tpw-shadow`), it is generated via JavaScript and used by `ResizeObserver`
+  * SKIP-LINK: this refers to the link used as a keyboard shortcut. It shows when the user hits the [esc] key, it allows the user to exit the widget or reach its first Tab/Header
 
 ## What markup does the script generate?
 
 This is the CONSTRUCT:
 
 * In "DYNAMIC Widgets":
-   * a div is plugged as the 1st-child of the widget, it contains "clones" of the tabs and it is used by the ResizeObserver API
-   * an empty `div` is plugged (only in TabPanels) as the 2nd-child of the widget (`<div role="tablist" aria-owns...>...</div>`)
-   * a span is plugged inside each heading (so keep in mind that we are styling those spans, *not* the headings)
-   * `dl` (Definition Lists) lose all their semantic as DL, DT, and DTS are **replaced** with `div`, `span`s are inserted inside what would be `dt`s
-   * content in between "Tabs/Headers" is wrapped inside 2 `div`s (those are *necessary* for the styling to work)
-   * a SKIP-LINK (`tpw-skip`) is appended to the widget (it is the last element in the widget)
+  * a div is plugged as the 1st-child of the widget, it contains "clones" of the tabs and it is used by the ResizeObserver API
+  * an empty `div` is plugged (only in TabPanels) as the 2nd-child of the widget (`<div role="tablist" aria-owns...>...</div>`)
+  * a span is plugged inside each heading (so keep in mind that we are styling those spans, *not* the headings)
+  * `dl` (Definition Lists) lose all their semantic as DL, DT, and DTS are **replaced** with `div`, `span`s are inserted inside what would be `dt`s
+  * content in between "Tabs/Headers" is wrapped inside 2 `div`s (those are *necessary* for the styling to work)
+  * a SKIP-LINK (`tpw-skip`) is appended to the widget (it is the last element in the widget)
 
 * In "STATIC Widgets":
-   * same as above with the exception of the first bullet point
+  * same as above with the exception of the first bullet point
 
 ## How come the Headers appear broken in my widget?
 
@@ -171,9 +189,9 @@ For minor customization, we suggest you to use the Sass file and edit its variab
 
 Nonetheless, you can style the Tabs, Headers, and Tabpanels using these classes:
 
-   * `tpw-tab`
-   * `tpw-header`
-   * `tpw-panel`
+  * `tpw-tab`
+  * `tpw-header`
+  * `tpw-panel`
 
 ## How come the Widget does not show on the page?
 
@@ -204,18 +222,18 @@ Note that for the first widget on [tabpanelwidget.com](https://tabpanelwidget.co
 
 You can either edit the value of the variables in the Sass file (i.e. `$fontSize:1.5rem`) or write new rules. If you choose to do the latter, you can rely on these selectors:
 
-   * `.tpw-hx` to target the headings (mostly to reset their styling)
-   * `.tpw-tab` to target the Tabs in the TabPanels
-   * `.tpw-header` to target the Headers in the Accordions
+  * `.tpw-hx` to target the headings (mostly to reset their styling)
+  * `.tpw-tab` to target the Tabs in the TabPanels
+  * `.tpw-header` to target the Headers in the Accordions
 
 To style the *active* Tab or Header, use these selectors:
 
-   * `.tpw-selected .tpw-tab`
-   * `.tpw-selected .tpw-header`
+  * `.tpw-selected .tpw-tab`
+  * `.tpw-selected .tpw-header`
 
 To target an *active* Panel (or multiple open Panels in the case of an Accordion), you can use the following:
 
-   * `.tpw-selected + div > .tpw-panel`
+  * `.tpw-selected + div > .tpw-panel`
 
 Note that overriding the styling of headings (`Hx`) will require more specificity than overriding the styling of Tabs/Headers via `.tpw-tab` and `.tpw-header`. This is because the styling of `.tpw-hx` is meant to overwrite styles that could "leak" onto the headings used in the Widget.
 
