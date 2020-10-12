@@ -48,7 +48,10 @@ Main classes and modifiers:
          - in case `tpw-selected` is not present on any heading then no panel is open in Accordions and the 1st panel is open in TabPanels
          - TabPanels can only have one instance of `tpw-selected`, but Accordions do not have that restriction (more than one panel can be open at once)
 
-**Note**: some of the above classes may be mixed (i.e. `<div class="tpw-pills tpw-centered">`) 
+**Note**: some of the above classes can be mixed, for example:
+```html
+<div class="tpw-widget tpw-pills tpw-centered">
+```
 
 **All rules are scoped to the Widget, its Tabs, its Headers, and its Panels via classes generated via JavaScript. So *no JavaScript -> no styling* from our end**.
 
