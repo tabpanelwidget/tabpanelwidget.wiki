@@ -84,15 +84,15 @@ The following is meant to help users better understand the documentation, submit
 This is the CONSTRUCT:
 
 * In "DYNAMIC Widgets":
-   1. a div is plugged as the 1st-child of the widget, it contains "clones" of the tabs and it is used by the ResizeObserver API
-   2. an empty `div` is plugged (only in TabPanels) as the 2nd-child of the widget (`<div role="tablist" aria-owns...>...</div>`)
-   3. a span is plugged inside each heading (so keep in mind that we are styling those spans, *not* the headings)
-   4. `dl` (Definition Lists) lose all their semantic as DL, DT, and DTS are **replaced** with `div`, `span`s are inserted inside what would be `dt`s
-   5. content in between "Tabs/Headers" is wrapped inside 2 `div`s (those are *necessary* for the styling to work)
-   6. a SKIP-LINK (`tpw-skip`) is appended to the widget (it is the last element in the widget)
+   * a div is plugged as the 1st-child of the widget, it contains "clones" of the tabs and it is used by the ResizeObserver API
+   * an empty `div` is plugged (only in TabPanels) as the 2nd-child of the widget (`<div role="tablist" aria-owns...>...</div>`)
+   * a span is plugged inside each heading (so keep in mind that we are styling those spans, *not* the headings)
+   * `dl` (Definition Lists) lose all their semantic as DL, DT, and DTS are **replaced** with `div`, `span`s are inserted inside what would be `dt`s
+   * content in between "Tabs/Headers" is wrapped inside 2 `div`s (those are *necessary* for the styling to work)
+   * a SKIP-LINK (`tpw-skip`) is appended to the widget (it is the last element in the widget)
 
 * In "STATIC Widgets":
-   * same as above with the exception of #1 and #2
+   * same as above with the exception of the first bullet point
 
 ## How come the Headers appear broken in my widget?
 
