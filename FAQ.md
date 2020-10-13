@@ -171,10 +171,17 @@ Yes, each widget can be "skinned" individually via various classes (see the [1st
 
 This styling is meant to help keyboard users navigate through the Widget. If you need to remove that style you can do one of the following:
 ```css
-:focus .tpw-panel {box-shadow: none !important;}
+:focus .tpw-panel {
+  box-shadow: none !important;
+  outline: none !important;
+}
 ```
 ```css
-:focus:not(:focus-visible) .tpw-panel {box-shadow: none !important;}
+:focus:not(:focus-visible),
+:focus:not(:focus-visible) .tpw-panel {
+  box-shadow: none !important;
+  outline: none !important;
+}
 ```
 The former will remove the focus ring *for all users*, the latter will only remove the focus ring for mouse users (as long as the browser supports `:focus-visible`).
 
