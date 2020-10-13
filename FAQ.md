@@ -41,7 +41,7 @@ You may want to use this [polyfill](https://www.jsdelivr.com/package/npm/resize-
 
 ## What classes do we need to use?
 
-Main classes and modifiers:
+### Classes and modifiers for the Widget:
 
 * **`tpw-widget`** (REQUIRED):
   * this will style the widget as a TabPanel as long as there is enough room for the tabs to be displayed side-by-side
@@ -60,7 +60,7 @@ Main classes and modifiers:
   * For Accordion:
     * `tpw-accordion`: this will force the widget to display as an Accordion (regardless of its width)
     * `tpw-disconnected`: this will create space between the headers and style them with rounded corners
-    * `tpw-icons-at-the-end: this will display the icons (chevrons, +/-, etc.) on the opposite side of the headers's text
+    * `tpw-icons-at-the-end`: this will display the icons (chevrons, +/-, etc.) on the opposite side of the headers's text
     * `tpw-chevrons-east-south`: this will overwrite the default orientation of the chevrons (South/North) to make them point East/South (West/South in RTL scripts)
     * `tpw-plus-minus`: this will replace the "chevron" icons with "+" and "-" signs
     * `tpw-animate`: this will "animate" the "chevron" icons between their state
@@ -77,11 +77,24 @@ Main classes and modifiers:
 
 **All rules are scoped to the Widget, its Tabs, its Headers, and its Panels via classes generated via JavaScript. So *no JavaScript -> no styling* from our end**.
 
-  * The main classes to use to target various "states" are:
+### Classes to target the Widget's component:
 
-    * `tpw-js`: to use as a contextual selector to style Widgets, their Tabs, Headers, and Panels
-    * `tpw-tabpanel`: to use as a contextual selector to only style the TabPanel Widget, its Tabs, and its Panels
-    * `tpw-accordion`: to use as a contextual selector to only style the Accordion Widget, its Headers, and its Panels
+  * `tpw-hx`: **should only be used** to overwrite global styles affecting the headings in the Widget (to style tabs and headers, use the classes below)
+  * `tpw-tab`: use to style the tabs (in TabPanels)
+  * `tpw-header`: use to style the tabs (in Accordion)
+  * `tpw-selected`: 
+    * use to target "active" Tabs or Headers via "`.tpw-selected .tpw-tab {...}`"
+    * use to target "active" Panel(s) via "`.tpw-selected + div > .tpw-panel {...}`"
+  * `tpw-panel`: use to style the panels (in both TabPanels and Accordions)
+  * `tpw-skip`: **should not** be styled
+  * `tpw-shim`: **should not** styled
+  * `tpw-shadow`: **should not** be styled
+
+### Classes to target various "states" of the Widget:
+
+  * `tpw-js`: use as a contextual selector to style widgets, their tabs, headers, and panels
+  * `tpw-tabpanel`:  use as a contextual selector to only style the tabpanel widget, its tabs, and its panels
+  * `tpw-accordion`: use as a contextual selector to only style the accordion widget, its headers, and its panels
 
 **IMPORTANT**:<br>
 Avoid using `tpw-widget` to style the widget and its elements since without script support other styles (styles related to tabs for example) would not apply.
