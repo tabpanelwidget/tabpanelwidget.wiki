@@ -72,7 +72,7 @@ Main classes and modifiers:
 
 **Note**: some of the above classes can be mixed, for example:
 ```html
-<div class="tpw-widget tpw-pills tpw-centered">
+<div class="tpw-widget tpw-pills tpw-rounded tpw-centered">
 ```
 
 **All rules are scoped to the Widget, its Tabs, its Headers, and its Panels via classes generated via JavaScript. So *no JavaScript -> no styling* from our end**.
