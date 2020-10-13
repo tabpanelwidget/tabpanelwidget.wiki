@@ -77,7 +77,7 @@ You may want to use this [polyfill](https://www.jsdelivr.com/package/npm/resize-
 
 **All rules are scoped to the Widget, its Tabs, its Headers, and its Panels via classes generated via JavaScript. So *no JavaScript -> no styling* from our end**.
 
-### Classes to target the Widget's component:
+### Classes to target the Widget's components:
 
   * `tpw-hx`: **should only be used** to overwrite global styles affecting the headings in the Widget (to style tabs and headers, use the classes below)
   * `tpw-tab`: use to style the tabs (in TabPanels)
