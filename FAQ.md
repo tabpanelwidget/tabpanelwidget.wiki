@@ -1,6 +1,6 @@
 # Frequently Ask Questions
 
-  * [What browsers does TPW support?](#what-browsers-does-TPW-support)
+  * [What browsers does TPW (TabPanelWidget) support?](#what-browsers-does-TPW-support)
   * [What classes do we need to use?](#what-classes-do-we-need-to-use)
   * [What is the difference between a Tab, a Header, a Heading, etc.?](#what-is-the-difference-between-a-tab-a-header-a-heading-etc)
   * [What markup does the script generate?](#what-markup-does-the-script-generate)
