@@ -1,9 +1,14 @@
+
   * [Glossary](#glossary)
   * [Generated Markup](#generated-markup)
   * [TPW Classes](#tpw-classes)
   * [Pull Requests](#pull-requests)
   * [Release Cycle](#release-cycle)
   * [Versioning](#versioning)
+
+***
+**Help us improve the docs**: If something is missing or not entirely clear, please [file an issue](https://github.com/tabpanelwidget/tabpanelwidget/issues/new/choose).
+***
 
 ## Glossary
 
