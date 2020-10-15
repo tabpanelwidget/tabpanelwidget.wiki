@@ -1,3 +1,10 @@
+  * [Glossary](#glossary)
+  * [Generated Markup](#generated-markup)
+  * [TPW Classes](#tpw-classes)
+  * [Pull Requests](#pull-requests)
+  * [Release Cycle](#release-cycle)
+  * [Versioning](#versioning)
+
 ## Glossary
 
 The following is meant to help users better understand the documentation, submit issues, etc.:
@@ -88,3 +95,16 @@ The following is meant to help users better understand the documentation, submit
 
 **IMPORTANT**:<br>
 Avoid using `tpw-widget` to style the widget and its elements since without script support other styles (styles related to tabs for example) would not apply.
+
+## Pull Requests
+
+The core contributors will comment and request updates if necessary. Once everything looks good, the pull request will be merged to `master` and available for the next release.
+
+## Release Cycle
+
+TPW package has a weekly release cycle that will include all the pull requests merged to `master` since last release. If no updates were made, the release will be skipped to the following week. Releases will be done every Monday. A release note will be included listing all the changes done to the package. Some releases may go out any other day of the week depending on its urgency.
+
+## Versioning
+
+The tool follows [Semver 2.0.0](http://semver.org/) versioning. Make sure you always lock the versioning on the major version (e.g. `~1.1.0`). If a style changes, the Major version will be bumped so you are aware that by upgrading to it may cause some styling to to break.
+
