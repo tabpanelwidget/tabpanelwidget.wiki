@@ -6,10 +6,6 @@
   * [Release Cycle](#release-cycle)
   * [Versioning](#versioning)
 
-***
-**Help us improve the docs**: If something is missing or not entirely clear, please [file an issue](https://github.com/tabpanelwidget/tabpanelwidget/issues/new/choose).
-***
-
 ## Glossary
 
 The following is meant to help users better understand the documentation, submit issues, etc.:
