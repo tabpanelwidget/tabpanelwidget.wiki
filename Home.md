@@ -93,7 +93,7 @@ The following is meant to help users better understand the documentation, submit
   * `tpw-js`: use as a contextual selector (the Widget is "mounted") to style Widgets, their Tabs, Headers, and Panels
   * `tpw-tabpanel`:  use as a contextual selector to only style the TabPanel Widget, its Tabs, and its Panels
   * `tpw-accordion`: use as a contextual selector to only style the Accordion Widget, its Headers, and its Panels
-  * `tpw-\!fouc`: use to hide the Widget while the page loads (to prevent a FOUC). Check [this answer](https://github.com/tabpanelwidget/tabpanelwidget/wiki/FAQ#how-can-i-minimize-a-fouc-flash-of-unstyled-content) on the FAQ.
+  * `tpw-!fouc`: use to hide the Widget while the page loads (to prevent a FOUC). Check [this answer](https://github.com/tabpanelwidget/tabpanelwidget/wiki/FAQ#how-can-i-minimize-a-fouc-flash-of-unstyled-content) on the FAQ.
 
 
 **IMPORTANT**:<br>
