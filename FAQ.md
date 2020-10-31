@@ -139,7 +139,7 @@ You can use the selector in the following example to style a Widget (or its chil
 
 ## How can I minimize a FOUC (Flash Of Unstyled Content)?
 
-Obviously, there is a lot of changes in the markup and styling once the script mounts the Widget(s), but it is possible to reduce the FOUC effect by doing the following:
+Obviously, there is a lot of changes in the markup and the styling once the script mounts the Widget(s), but it is possible to reduce the FOUC effect--*in modern browsers*--by including the following rule in your stylesheet:
 ```css
 html:not(.no-js):not(.tpw-\!fouc) .tpw-widget {
   visibility: hidden;
