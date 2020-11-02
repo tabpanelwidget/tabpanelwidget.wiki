@@ -21,20 +21,11 @@
 
 ## What browsers does TPW support?
 
-This library relies on [ResizeObserver](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/ResizeObserver) and fallbacks on the [resize event](https://developer.mozilla.org/en-US/docs/Web/API/Window/resize_event). The latter is supported by all browsers while the former is supported by the following browsers:
+This library relies on [ResizeObserver](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver/ResizeObserver) but we have a polyfill for browsers that don't support it—as the table below shows.
 
-| Browser         | Version |
-| --------------: | :-------|
-| Chrome          | 64+     |
-| Edge            | 79+     |
-| Firefox         | 69+     |
-| Opera           | 69+     |
-| Opera Mobile    | 69+     |
-| Safari          | 69+     |
-| iOS Safari      | 69+     |
-| Android Browser | 69+     |
+<table><caption>Browser Support</caption><tbody><tr><td></td><th colspan="4">Sans Polyfill</th><th colspan="4">With Polyfill</th></tr><tr><td></td><th scope="col">Win</th><th scope="col">OSX</th><th scope="col">Android</th><th scope="col">iOS</th><th scope="col">Win</th><th scope="col">OSX</th><th scope="col">Android</th><th scope="col">iOS</th></tr><tr><th scope="row">Chrome</th><td>64</td><td>64</td><td>85</td><td>86</td><td>31</td><td>31</td><td>68</td><td>47</td></tr><tr><th scope="row">Edge</th><td>80</td><td>80</td><td></td><td></td><td>80</td><td>80</td><td></td><td></td></tr><tr><th scope="row">Firefox</th><td>69</td><td>69</td><td>79</td><td></td><td>42</td><td>42</td><td>65</td><td>7.2</td></tr><tr><th scope="row">Internet Explorer</th><td>x</td><td></td><td></td><td></td><td>10</td><td></td><td></td><td></td></tr><tr><th scope="row">Opera</th><td>52</td><td>52</td><td></td><td></td><td>17</td><td>17</td><td></td><td></td></tr><tr><th scope="row">Safari</th><td>x</td><td>13.1</td><td></td><td>13.1</td><td>6.2</td><td>6.2</td><td></td><td>7</td></tr><tr><th scope="row">Samsung</th><td></td><td></td><td>9.2</td><td></td><td></td><td></td><td>4.5</td><td></td></tr><tr><th scope="row">UC Browser</th><td></td><td></td><td>x</td><td></td><td></td><td></td><td>12.1</td><td>10.4</td></tr><tr><th scope="row">Yandex</th><td class="ns">x</td><td>x</td><td></td><td></td><td>14.12</td><td>14.12</td><td></td><td></td></tr></tbody></table>
 
-You may want to use this [polyfill](https://www.jsdelivr.com/package/npm/resize-observer-polyfill) if the resizing of your Widget does not depend on the width of the viewport and if you need to support older browsers than the ones listed above.
+Note that the polyfill works in Safari `5.1` but in that browser the resizing of the Widget is only triggered via `window.resize`.
 
 ## How come the Headers appear broken in my Widget?
 
