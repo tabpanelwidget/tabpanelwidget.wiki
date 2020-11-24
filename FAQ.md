@@ -4,8 +4,6 @@
   * [How come the Headers appear broken in my Widget?](#how-come-the-headers-appear-broken-in-my-widget)
   * [How come the Tabs appear broken in my Widget?](#how-come-the-tabs-appear-broken-in-my-widget)
   * [How can I fix issues due to global styles?](#how-can-i-fix-issues-due-to-global-styles)
-  * [How come the Widget does not become an Accordion?](#how-come-the-widget-does-not-become-an-accordion)
-  * [How come the Widget does not show as a TabPanel?](#how-come-the-widget-does-not-show-as-a-tabpanel)
   * [Can we style Widgets differently on the same page?](#can-we-style-widgets-differently-on-the-same-page)
   * [How can I remove the focus ring from the Panels?](#how-can-i-remove-the-focus-ring-from-the-panels)
   * [How to prevent reflow below the TabPanel?](#how-to-prevent-reflow-below-the-tabpanel)
@@ -56,20 +54,6 @@ section h3:not(.tpw-hx) {margin: 1rem 0;}
 The above will style your level 3 Headings inside `section` without styling the `h3` used as the Widget's Tabs/Headers—-*even if the Widget is inside a `section`*.
 
 Please keep in mind that using `:not()` will bump the specificity of your selector/rule.
-
-## How come the Widget does not become an Accordion?
-
-The *TabPanelWidget* script relies on [`Resize Observer`](https://caniuse.com/#feat=resizeobserver) and fallbacks on the [`resize event`](https://caniuse.com/#feat=mdn-api_window_resize_event). So in browsers that do not support [`Resize Observer`](https://caniuse.com/#feat=resizeobserver) it is the resizing of the viewport that triggers the script.
-
-As suggested in the setup section above, you can—*if you don't mind the extra payload*—include this [polyfill](https://www.jsdelivr.com/package/npm/resize-observer-polyfill) along with **tabpanelwidget.min.js**.
-
-## How come the Widget does not show as a TabPanel?
-
-The heuristic used to decide if the Widget should be displayed as a TabPanel rather than an Accordion is based on the vertical offset of the Tabs (their top and bottom offset). If all Tabs share the same offset *then* we can style the Widget as a TabPanel.
-
-Because the Headings are styled with `display:inline-block` their vertical alignment may be different if you've overwritten their styling with `vertical-align:middle` for example, in which case the Widget will default to an Accordion.
-
-If for any reason you need to change their vertical alignment and know that Tabs will always have room regardless of viewport dimension, then you can *force* a TabPanel by adding the class `tpw-tabpanel` onto the Widget wrapper (`tpw-widget`).
 
 ## Can we style Widgets differently on the same page?
 
@@ -130,7 +114,7 @@ You can use the selector in the following example to style a Widget (or its chil
 
 ## How can I minimize a FOUC (Flash Of Unstyled Content)?
 
-Obviously, there is a lot of changes in the markup and the styling once the script mounts the Widget(s), but it is possible to reduce the FOUC effect--*in modern browsers*--by including the following rule in your stylesheet:
+Obviously, there are a lot of changes in the markup and the styling once the script mounts the Widget(s), but it is possible to reduce the FOUC effect--*in modern browsers*--by including the following rule in your stylesheet:
 ```css
 html:not(.no-js):not(.tpw-\!fouc) .tpw-widget {
   visibility: hidden;
