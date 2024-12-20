@@ -2,6 +2,7 @@
   * [Glossary](#glossary)
   * [Generated Markup](#generated-markup)
   * [TPW Classes](#tpw-classes)
+  * [Data Attributes](#data-attributes)
   * [Pull Requests](#pull-requests)
   * [Release Cycle](#release-cycle)
   * [Versioning](#versioning)
@@ -98,6 +99,15 @@ The following is meant to help users better understand the documentation, submit
 
 **IMPORTANT**:<br>
 Avoid using `tpw-widget` to style the Widget and its elements since without script support other styles (styles related to tabs for example) would not apply.
+
+## Data Attributes
+
+These attributes are optional. They are meant to make the widget "bookmark-friendly". This means users will be able to bookmark a page, or share a URL, and have the state of the panels saved at the same time.
+
+  * `data-tpw-id`: the value of this attribute must be unique
+  * `data-tpw-hist`: if this attribute is not present or if its value is empty, clicking on the browser's forward/back buttons will have no effect on the widget. If the value is push (i.e. `data-tpw-hist="push"`) then using the browser's forward/back buttons will navigate through the panels as they have been opened and closed by the user.
+
+Make sure to read the notes about this feature on the [TPW website](https://tabpanelwidget.com/#le-code)
 
 ## Pull Requests
 
